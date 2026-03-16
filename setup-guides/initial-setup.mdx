@@ -1,0 +1,107 @@
+---
+title: Initial setup
+description: Get Fedora ready for general use after a fresh installation.
+---
+
+<Note>
+  Read each section fully before running any commands.
+</Note>
+
+<Steps>
+  <Step title="(Optional) DNF configuration">
+    <Accordion title="(Optional) Configure DNF">
+      Edit your `/etc/dnf/dnf.conf` to add quality-of-life options that speed up downloads and reduce confirmation prompts.
+
+      ```ini /etc/dnf/dnf.conf
+      [main]
+      max_parallel_downloads=10
+      defaultyes=True
+      ```
+
+      - `max_parallel_downloads=10` — increases simultaneous downloads to 10.
+      - `defaultyes=True` — pressing Enter on a confirmation defaults to Yes.
+    </Accordion>
+  </Step>
+
+  <Step title="Update your system">
+    Update your system before installing any packages to ensure stability and that you receive the latest versions.
+
+    ```bash
+    sudo dnf update
+    ```
+  </Step>
+
+  <Step title="Install RPM Fusion repositories">
+    RPM Fusion provides extra proprietary and free software not included in Fedora's main repositories, such as Nvidia drivers, Discord, and Steam.
+
+    ```bash
+    sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+    ```
+  </Step>
+
+  <Step title="Install Nvidia GPU drivers">
+    If you have an Nvidia GPU, follow the dedicated driver installation guide.
+
+    See [Nvidia driver installation](/setup-guides/nvidia-drivers) for instructions. If you have multiple GPUs, follow the guide for each one.
+  </Step>
+
+  <Step title="Install multimedia codecs">
+    Install multimedia codecs to enable playback of common audio and video formats.
+
+    See [Multimedia codec installation](/setup-guides/codecs) for instructions.
+  </Step>
+
+  <Step title="(Optional) Replace Fedora Flatpak with Flathub">
+    <Accordion title="(Optional) Replace Fedora Flatpak with Flathub">
+      <Tip>
+        It is commonly recommended to replace the Fedora Flatpak repository with Flathub. Flathub has a wider selection of apps, and Flathub packages tend to have fewer issues than their Fedora Flatpak counterparts.
+      </Tip>
+
+      Before proceeding, check whether you have any Flatpaks installed, as you will need to reinstall them from Flathub before removing the Fedora remote.
+
+      ```bash
+      flatpak list
+      ```
+
+      Add the Flathub remote:
+
+      ```bash
+      sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      ```
+
+      Enable and remove the filter on Flathub:
+
+      ```bash
+      flatpak remote-modify --no-filter --enable flathub
+      ```
+
+      Remove the Fedora Flatpak remote:
+
+      ```bash
+      flatpak remote-delete fedora
+      ```
+    </Accordion>
+  </Step>
+
+  <Step title="(Optional) Fix occasional slow bootup">
+    <Accordion title="(Optional) Disable NetworkManager-wait-online">
+      <Warning>
+        Only disable `NetworkManager-wait-online.service` if you do not have any services that require an active network connection at startup. Out of the box, Fedora does not include any such services.
+      </Warning>
+
+      The `NetworkManager-wait-online.service` is enabled by default and delays boot until a network connection is established. It is known to occasionally hang and significantly slow startup times.
+
+      ```bash
+      sudo systemctl disable NetworkManager-wait-online.service
+      ```
+    </Accordion>
+  </Step>
+
+  <Step title="Reboot to finish">
+    Reboot your system to apply all changes. After rebooting, your system should be ready to use.
+
+    ```bash
+    reboot
+    ```
+  </Step>
+</Steps>

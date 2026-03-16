@@ -1,0 +1,60 @@
+---
+title: Multimedia codecs
+description: Install FFmpeg and hardware-accelerated codecs for AMD, Nvidia, and Intel GPUs on Fedora.
+---
+
+<Note>
+  RPM Fusion must be installed before proceeding. See the [initial setup guide](/setup-guides/initial-setup) for instructions.
+</Note>
+
+## Universal codecs
+
+Swap `ffmpeg-free` for the full `ffmpeg` build for better compatibility:
+
+```bash
+sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+```
+
+Install additional proprietary and restricted codecs required by many multimedia applications:
+
+```bash
+sudo dnf update @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin
+```
+
+## Hardware-accelerated codecs
+
+<Tabs>
+  <Tab title="AMD">
+    Swap the FOSS Mesa VA-API drivers with the freeworld (restricted) versions for better compatibility:
+
+    ```bash
+    sudo dnf swap mesa-va-drivers.i686 mesa-va-drivers-freeworld.i686
+    ```
+
+    ```bash
+    sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld
+    ```
+  </Tab>
+  <Tab title="Nvidia">
+    Install extra codecs for Nvidia GPUs. This also installs the VA-API compatibility driver for VA-API hardware decoding:
+
+    ```bash
+    sudo dnf install libva-nvidia-driver.{i686,x86_64} libva-utils vdpauinfo nvidia-query-resource-opengl nvidia-texture-tools freeglut-devel libX11-devel libXi-devel libXmu-devel make mesa-libGLU-devel freeimage-devel glfw
+    ```
+  </Tab>
+  <Tab title="Intel">
+    Choose the package that matches your processor generation.
+
+    **Skylake and newer processors, or Intel Arc GPUs:**
+
+    ```bash
+    sudo dnf install libva-intel-driver
+    ```
+
+    **Pre-Skylake processors:**
+
+    ```bash
+    sudo dnf install intel-media-driver
+    ```
+  </Tab>
+</Tabs>

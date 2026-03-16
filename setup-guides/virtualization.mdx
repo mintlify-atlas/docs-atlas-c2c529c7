@@ -1,0 +1,77 @@
+---
+title: Virtual machines
+description: Set up KVM/QEMU and Virtual Machine Manager to run virtual machines on Fedora.
+---
+
+This guide covers how to set up KVM/QEMU and Virtual Machine Manager to run virtual machines on Fedora Linux.
+
+<Note>
+  **System requirements:**
+  - A CPU with VMX (Intel) or SVM (AMD) virtualization support
+  - At least 600MB of disk space and 256MB of RAM per virtual machine
+</Note>
+
+You can check whether your CPU supports hardware virtualization by running:
+
+```bash
+grep -E '^flags.*(vmx|svm)' /proc/cpuinfo
+```
+
+If the command returns no output, your CPU does not support hardware virtualization. Virtual machines will still run, but they will be software-emulated, resulting in significantly worse performance.
+
+<Tip>
+  Most modern CPUs support virtualization, but it may be disabled by default in BIOS/UEFI. If the command above returns nothing, check your motherboard manufacturer's documentation for instructions on enabling CPU virtualization.
+</Tip>
+
+## Installation
+
+<Steps>
+  <Step title="Install virtualization packages">
+    Install the virtualization package group, including optional components:
+
+    ```bash
+    sudo dnf group install --with-optional virtualization
+    ```
+  </Step>
+
+  <Step title="Enable the libvirtd service">
+    Enable and start the libvirt daemon so it runs automatically on boot:
+
+    ```bash
+    sudo systemctl enable --now libvirtd
+    ```
+  </Step>
+
+  <Step title="(Optional) Add your user to the libvirt group">
+    To use Virtual Machine Manager without entering your root password each time, add your user to the `libvirt` group:
+
+    ```bash
+    sudo usermod -aG libvirt $USER
+    ```
+
+    Log out and back in for the group change to take effect.
+  </Step>
+
+  <Step title="Verify KVM modules are loaded">
+    Confirm that the KVM kernel modules are active:
+
+    ```bash
+    lsmod | grep kvm
+    ```
+
+    You should see output similar to:
+
+    ```bash
+    kvm_amd               114688  0
+    kvm                   831488  1 kvm_amd
+    ```
+
+    On Intel systems, `kvm_amd` will appear as `kvm_intel`.
+  </Step>
+</Steps>
+
+## Creating and using virtual machines
+
+The easiest way to manage virtual machines on Fedora is through **Virtual Machine Manager**, a graphical application installed as part of the virtualization package group above. It provides a straightforward interface for creating, configuring, and running VMs.
+
+If you prefer to manage virtual machines from the command line, refer to the [official Fedora CLI virtualization guide](https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/#_creating_virtual_machines/).

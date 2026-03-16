@@ -1,0 +1,38 @@
+---
+title: Introduction
+description: Community guides to help new users set up and configure Fedora Linux.
+---
+
+# Welcome to Fedora Guide Docs
+
+These guides are designed to help new Fedora Linux users get their system configured and ready for everyday use. Most of the information is sourced from the official [Fedora documentation](https://docs.fedoraproject.org/), [RPM Fusion](https://rpmfusion.org/), and related projects, with personal recommendations included as **(Optional)** sections throughout.
+
+<CardGroup cols={2}>
+  <Card title="Initial Setup" icon="rocket" href="/setup-guides/initial-setup">
+    Get Fedora ready for general use: update your system, add RPM Fusion, install drivers, and configure Flatpak.
+  </Card>
+  <Card title="Nvidia Drivers" icon="microchip" href="/setup-guides/nvidia-drivers">
+    Install the correct Nvidia GPU drivers for your card — modern (16xx+) or legacy (10xx and older).
+  </Card>
+  <Card title="Multimedia Codecs" icon="film" href="/setup-guides/codecs">
+    Install FFmpeg and hardware-accelerated codecs for AMD, Nvidia, and Intel GPUs.
+  </Card>
+  <Card title="Firefox HW Acceleration" icon="globe" href="/setup-guides/firefox-hw-accel">
+    Enable hardware-accelerated video decoding in Firefox on Nvidia graphics cards.
+  </Card>
+  <Card title="Virtual Machines" icon="server" href="/setup-guides/virtualization">
+    Set up KVM/QEMU and Virtual Machine Manager to run virtual machines on your system.
+  </Card>
+</CardGroup>
+
+## Before you start
+
+<Note>
+  Read each guide section fully before running any commands. Some steps — like waiting after a driver install — are critical and easy to skip if you rush.
+</Note>
+
+All guides assume you have a working Fedora installation. The recommended order for first-time setup is:
+
+1. Complete the [Initial Setup](/setup-guides/initial-setup) guide first — it installs the RPM Fusion repositories required by most other guides.
+2. Install [Nvidia drivers](/setup-guides/nvidia-drivers) and [multimedia codecs](/setup-guides/codecs) if applicable.
+3. Optionally enable [Firefox hardware acceleration](/setup-guides/firefox-hw-accel) or set up [virtual machines](/setup-guides/virtualization).
