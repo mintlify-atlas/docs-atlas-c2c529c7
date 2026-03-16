@@ -1,0 +1,55 @@
+{
+  "projectType": "general",
+  "projectName": "Fedora Guide Docs",
+  "projectDescription": "Community-maintained guides and documentation to help new users set up and configure Fedora Linux.",
+  "theme": "almond",
+  "primaryColor": "#3C6EB4",
+  "lightColor": "#5B8DD9",
+  "darkColor": "#1F4080",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "setup-guides/initial-setup"
+            ]
+          },
+          {
+            "group": "Hardware",
+            "pages": [
+              "setup-guides/nvidia-drivers",
+              "setup-guides/codecs",
+              "setup-guides/firefox-hw-accel"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "setup-guides/virtualization"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Post-installation setup guide for Fedora Linux",
+    "Nvidia GPU driver installation (modern and legacy cards)",
+    "Multimedia codec installation for AMD, Nvidia, and Intel GPUs",
+    "Hardware-accelerated video decoding in Firefox on Nvidia",
+    "Virtual machine setup using KVM/QEMU and Virtual Machine Manager",
+    "DNF configuration tips for improved package management",
+    "Flathub/Flatpak repository setup"
+  ],
+  "publicApiSurface": [
+    "Initial Setup guide — DNF config, system update, RPM Fusion, Flatpak",
+    "Nvidia Drivers — akmod-nvidia for modern (16xx+) and legacy (10xx) cards",
+    "Multimedia Codecs — ffmpeg swap, AMD/Nvidia/Intel hardware-accelerated codecs",
+    "Firefox Hardware Acceleration — about:config flags and environment variables",
+    "Virtualization — KVM/QEMU group install, libvirtd service, Virtual Machine Manager"
+  ]
+}
